@@ -224,11 +224,11 @@ drivers/virt/gunyah/gh_rm_booster.ko
 drivers/virt/gunyah/gh_rm_drv.ko
 drivers/virt/gunyah/gh_virt_wdt.ko
 drivers/virt/gunyah/gunyah_loader.ko
-kernel/msm_sysstats.ko
-kernel/sched/walt/sched-walt.ko
-kernel/trace/qcom_ipc_logging.ko
 net/qrtr/qrtr-mhi.ko
 net/qrtr/qrtr-smd.ko
 net/qrtr/qrtr.ko
 net/wireless/cfg80211.ko
 ns.ko
+extra/vendor/qcom/opensource/graphics-kernel/msm_kgsl.ko
+extra/vendor/qcom/opensource/display-drivers/msm_drm.ko
+extra/vendor/qcom/opensource/touch-drivers/nt36xxx-i2c.ko
