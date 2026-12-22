@@ -1,2 +1,0 @@
-# SPDX-License-Identifier: GPL-2.0-only
-# No exclusions: ravelin ships all non-GKI modules in vendor_dlkm.
