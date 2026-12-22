@@ -196,6 +196,14 @@ config ARCH_RAVELIN
 	  If you do not wish to build a kernel that runs on this
 	  chipset or if you are unsure, say 'N' here.
 
+config SKY_DTB
+	bool "Build Xiaomi sky (Redmi 12 5G) device tree"
+	depends on ARCH_RAVELIN
+	help
+	  Ship the Xiaomi sky base device tree alongside the CLO ravelin
+	  boards. The panel node in it is firmware-derived from the stock
+	  sky dtbo.
+
 config ARCH_BOURTZI
 	bool "Enable Support for Qualcomm Technologies, Inc. BOURTZI"
 	depends on ARCH_QCOM
