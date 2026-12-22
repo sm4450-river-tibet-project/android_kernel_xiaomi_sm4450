@@ -277,6 +277,7 @@ def define_single_android_build(
 
     dist_data = [
         "{}_gki_artifacts".format(base_kernel),
+        "{}_modules".format(base_kernel),
         ":{}_modules_install".format(stem),
         "{}_dtb_build".format(stem),
         ":{}_images".format(stem),
