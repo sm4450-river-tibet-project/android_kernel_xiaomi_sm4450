@@ -1,6 +1,6 @@
 load("@bazel_skylib//rules:copy_file.bzl", "copy_file")
 load("@bazel_skylib//rules:write_file.bzl", "write_file")
-load(":kleaf-scripts/msm_kernel_extensions.bzl", "define_extras", "export_init_boot_prebuilt", "get_vendor_ramdisk_binaries")
+load("//build:msm_kernel_extensions.bzl", "define_extras", "export_init_boot_prebuilt", "get_vendor_ramdisk_binaries")
 load("//build/bazel_common_rules/dist:dist.bzl", "copy_to_dist_dir")
 load("//build/kernel/kleaf:hermetic_tools.bzl", "hermetic_genrule")
 load(
@@ -19,7 +19,7 @@ load(":kleaf-scripts/consolidate.bzl", "define_consolidated_kernel")
 load(":kleaf-scripts/dtbs.bzl", "define_qcom_dtbs")
 load(":kleaf-scripts/modules_unprotected.bzl", "get_unprotected_vendor_modules_list")
 load(":kleaf-scripts/msm_dtc.bzl", "define_dtc_dist")
-load(":kleaf-scripts/techpack_modules.bzl", "define_techpack_modules")
+load(":kleaf-scripts/techpack_modules.bzl", "define_techpack_modules", "has_techpack_modules")
 load(":qcom_libraries.bzl", "library_registry")
 load(":qcom_modules.bzl", "registry")
 
@@ -161,9 +161,14 @@ def define_single_android_build(
         out = "{}/system_dlkm.modules.blocklist".format(stem),
     )
 
+    # SoC targets with techpack modules install them alongside kernel modules.
+    modules_install_target = ":{}_modules_install".format(stem)
+    if has_techpack_modules(name):
+        modules_install_target = ":{}_merged_modules_install".format(stem)
+
     kernel_images(
         name = "{}_images".format(stem),
-        kernel_modules_install = ":{}_modules_install".format(stem),
+        kernel_modules_install = modules_install_target,
         kernel_build = "{}_dtb_build".format(stem),
         base_kernel_images = "{}_images".format(base_kernel),
         dtbo_srcs = [":{}_dtb_build/{}".format(stem, dtbo) for dtbo in dtbo_list] if dtbo_list else None,
@@ -277,8 +282,7 @@ def define_single_android_build(
 
     dist_data = [
         "{}_gki_artifacts".format(base_kernel),
-        "{}_modules".format(base_kernel),
-        ":{}_modules_install".format(stem),
+        modules_install_target,
         "{}_dtb_build".format(stem),
         ":{}_images".format(stem),
         "{}_images".format(base_kernel),
