@@ -2406,10 +2406,10 @@ static int qnoc_probe(struct platform_device *pdev)
 	int ret;
 
 	ret = qcom_icc_rpmh_probe(pdev);
-	if (ret)
+	if (ret && ret != -EPROBE_DEFER)
 		dev_err(&pdev->dev, "failed to register ICC provider\n");
-	else
-		dev_err(&pdev->dev, "Registered RAVELIN ICC\n");
+	else if (!ret)
+		dev_dbg(&pdev->dev, "Registered RAVELIN ICC\n");
 
 	return ret;
 }
