@@ -831,14 +831,10 @@ static const struct of_device_id disp_cc_sm4450_match_table[] = {
 };
 MODULE_DEVICE_TABLE(of, disp_cc_sm4450_match_table);
 
-static void sky_paint_splash(void);
-
 static int disp_cc_sm4450_probe(struct platform_device *pdev)
 {
 	struct regmap *regmap;
 	int ret;
-
-	sky_paint_splash();
 
 	regmap = qcom_cc_map(pdev, &disp_cc_sm4450_desc);
 	if (IS_ERR(regmap))
@@ -882,29 +878,6 @@ static struct platform_driver disp_cc_sm4450_driver = {
 	},
 };
 
-
-/* TEMP DEBUG (sky parity bring-up): prove the kernel reaches module load by
- * painting the bootloader splash buffer. Remove when display works.
- * splash_region / cont_splash_region = 0xb8000000, reserved 0x2b00000.
- * Panel m19_36_02_0a = 1080x2460. Fill 0xff first (whole screen white).
- */
-static void sky_paint_splash(void)
-{
-	void *p;
-	size_t sz = 1080 * 2460 * 4;
-
-	p = memremap(0xb8000000, sz, MEMREMAP_WC);
-	pr_info("sky_paint: memremap(0xb8000000, %zu) -> %px\n", sz, p);
-	if (p) {
-		u64 *q = p;
-		unsigned long i;
-
-		for (i = 0; i < sz / 8; i++)
-			q[i] = 0xFFFF0000FFFF0000ULL;	/* red in BGRA */
-		memunmap(p);
-		pr_info("sky_paint: filled red\n");
-	}
-}
 
 module_platform_driver(disp_cc_sm4450_driver);
 
