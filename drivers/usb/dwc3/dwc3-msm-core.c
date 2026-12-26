@@ -6438,9 +6438,9 @@ static int dwc3_msm_core_init(struct dwc3_msm *mdwc)
 
 	dwc = platform_get_drvdata(mdwc->dwc3);
 	if (!dwc) {
-		dev_err(mdwc->dev, "Failed to get dwc3 device\n");
+		dev_dbg(mdwc->dev, "dwc3 child not bound yet, deferring");
 		mdwc->dwc3 = NULL;
-		ret = -ENODEV;
+		ret = -EPROBE_DEFER;
 		goto depopulate;
 	}
 
