@@ -840,6 +840,9 @@ static int qcom_wdt_init(struct msm_watchdog_data *wdog_dd,
 
 	qcom_wdt_init_sysfs(wdog_dd);
 
+	/* sky: temporary - disable the apps watchdog so a slow boot is not bitten */
+	qcom_wdt_disable(wdog_dd);
+
 	if (wdog_dd->irq_ppi)
 		enable_percpu_irq(wdog_dd->bark_irq, 0);
 	if (!IPI_CORES_IN_LPM) {
