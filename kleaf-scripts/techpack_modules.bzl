@@ -26,6 +26,14 @@ _TECHPACK_MODULES = [
     ("touch-drivers", "{tp}_{variant}_touch_modules"),
     ("securemsm-kernel", "ravelin_{variant}_smcinvoke_dlkm"),
     ("securemsm-kernel", "ravelin_{variant}_qseecom_dlkm"),
+    ("securemsm-kernel", "ravelin_{variant}_tz_log_dlkm"),
+    ("securemsm-kernel", "ravelin_{variant}_hdcp_qseecom_dlkm"),
+    ("securemsm-kernel", "ravelin_{variant}_qce50_dlkm"),
+    ("securemsm-kernel", "ravelin_{variant}_qcedev-mod_dlkm"),
+    ("securemsm-kernel", "ravelin_{variant}_qrng_dlkm"),
+    ("securemsm-kernel", "ravelin_{variant}_qcrypto-msm_dlkm"),
+    ("securemsm-kernel", "ravelin_{variant}_smmu_proxy_dlkm"),
+    ("securemsm-kernel", "ravelin_{variant}_tmecom-intf_dlkm"),
 ]
 
 
