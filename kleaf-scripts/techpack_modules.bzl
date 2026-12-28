@@ -24,6 +24,8 @@ _TECHPACK_MODULES = [
     ("display-drivers", "{tp}_{variant}_msm_drm"),
     ("graphics-kernel", "{tp}_{variant}_msm_kgsl"),
     ("touch-drivers", "{tp}_{variant}_touch_modules"),
+    ("securemsm-kernel", "{tp}_{variant}_smcinvoke_dlkm"),
+    ("securemsm-kernel", "{tp}_{variant}_qseecom_dlkm"),
 ]
 
 
