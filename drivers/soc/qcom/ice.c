@@ -392,8 +392,7 @@ static int qcom_ice_hwkm_set_tpkey(struct qcom_ice *ice)
 	wmb();
 
 	if (err) {
-		dev_err(ice->dev, "HWKM broadcast TP key failed: %d
-", err);
+		dev_err(ice->dev, "HWKM broadcast TP key failed: %d\n", err);
 		return err;
 	}
 
