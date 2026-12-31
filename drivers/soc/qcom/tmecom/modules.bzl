@@ -7,8 +7,12 @@ def register_modules(registry):
             # do not sort
             "drivers/soc/qcom/tmecom/tmecom.c",
             "drivers/soc/qcom/tmecom/tmelog.c",
+            "drivers/soc/qcom/tmecom/tme_hwkm_master.c",
             "drivers/soc/qcom/tmecom/tmecom.h",
+            "drivers/soc/qcom/tmecom/tme_hwkm_master_intf.h",
             "include/linux/tmelog.h",
+            "include/linux/tme_hwkm_master.h",
+            "include/linux/tme_hwkm_master_defs.h",
         ],
         deps = [
             # do not sort
