@@ -19,11 +19,14 @@ _TECHPACK_TARGET = {
 }
 
 # Techpack module targets per repo. M1 needs display, GPU and touch; camera,
-# video, audio and wlan are not wired yet.
+# video and wlan are not wired yet. audio-kernel provides the CLO AudioReach
+# stack (parrot_<variant>_modules group) imported from audio-kernel-ar
+# audio-kernel-handset.lnx.12.1.r1-rel.
 _TECHPACK_MODULES = [
     ("display-drivers", "{tp}_{variant}_msm_drm"),
     ("graphics-kernel", "{tp}_{variant}_msm_kgsl"),
     ("touch-drivers", "{tp}_{variant}_touch_modules"),
+    ("audio-kernel", "{tp}_{variant}_modules"),
     ("securemsm-kernel", "ravelin_{variant}_smcinvoke_dlkm"),
     ("securemsm-kernel", "ravelin_{variant}_qseecom_dlkm"),
     ("securemsm-kernel", "ravelin_{variant}_tz_log_dlkm"),
