@@ -26,6 +26,9 @@ _TECHPACK_MODULES = [
     ("display-drivers", "{tp}_{variant}_msm_drm"),
     ("graphics-kernel", "{tp}_{variant}_msm_kgsl"),
     ("touch-drivers", "{tp}_{variant}_touch_modules"),
+    # hdmi_dlkm (audio) links against msm_ext_display exported symbols, so the
+    # module has to be part of the merged install (built, depmod'd, shipped).
+    ("mm-drivers/msm_ext_display", "{tp}_{variant}_msm_ext_display"),
     ("audio-kernel", "{tp}_{variant}_modules"),
     ("securemsm-kernel", "ravelin_{variant}_smcinvoke_dlkm"),
     ("securemsm-kernel", "ravelin_{variant}_qseecom_dlkm"),
